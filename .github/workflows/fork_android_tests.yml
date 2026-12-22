@@ -1,0 +1,31 @@
+name: Fork Android tests
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [android-executor-tests-ci]
+
+jobs:
+  android:
+    name: Run ${{ matrix.run }}
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5]
+    uses: swiftlang/github-workflows/.github/workflows/package_test.yml@0.0.19
+    with:
+      name: fork-android-tests-${{ matrix.run }}
+      android_sdk_versions: '["6.4"]'
+      android_sdk_build_triples: '[]'
+      android_emulator_test_triples: '["x86_64-unknown-linux-android28", "x86_64-unknown-linux-android33"]'
+      enable_linux: false
+      enable_macos: false
+      enable_macos_swiftly: false
+      enable_windows: false
+      enable_freebsd: false
+      enable_linux_static_sdk_build: false
+      enable_wasm_sdk_build: false
+      enable_embedded_wasm_sdk_build: false
+      enable_cxx_interop: false
